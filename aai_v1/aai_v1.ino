@@ -1,26 +1,28 @@
 // #include <Keyboard.h>
 
 // Base
-#define powerPin = 2;
-#define statusPin = 3;
+#define powerPin 2
+#define statusPin 3
 
 // Messages
-#define sendPin = 4;
+#define sendPin 4
 
 // Analog and Status
-#define complexityAnalogPin = A0;
-#define complexityTogglePin = 5;
-#define complexityLED = 6;
+#define complexityAnalogPin A0
+#define complexityTogglePin 5
+#define complexityLEDPin 6
 
-#define lengthAnalogPin = A1;
-#define lengthTogglePin = 7;
-#define lengthLED = 8;
+#define lengthAnalogPin A1
+#define lengthTogglePin 7
+#define lengthLEDPin 8
 
-#define segmentAnalogPin = A2;
-#define segmentTogglePin = 9;
-#define segmentLED = 10;
+#define segmentAnalogPin A2
+#define segmentTogglePin 9
+#define segmentLEDPin 10
 
-#define gainPin = A3;
+#define gainAnalogPin A3
+#define gainTogglePin 11
+#define gainLEDPin 12
 
 void setup() {
   Serial.begin(9600);
@@ -33,9 +35,17 @@ void setup() {
   pinMode(sendPin, INPUT_PULLUP);
 
   // Analog and Status
-  pinMode(complexityLED, OUTPUT);
-  pinMode(lengthLED, OUTPUT);
-  pinMode(segmentLED, OUTPUT);
+  pinMode(complexityTogglePin, INPUT_PULLUP);
+  pinMode(complexityLEDPin, OUTPUT);
+
+  pinMode(lengthTogglePin, INPUT_PULLUP);
+  pinMode(lengthLEDPin, OUTPUT);
+
+  pinMode(segmentTogglePin, INPUT_PULLUP);
+  pinMode(segmentLEDPin, OUTPUT);
+
+  pinMode(gainTogglePin, INPUT_PULLUP);
+  pinMode(gainLEDPin, OUTPUT);
 
   delay(1000);
 }
@@ -138,10 +148,10 @@ void writeSysPrompt() {
 }
 
 void readWriteAnalogInputs() {
-  String complexityValue = String(analogRead(complexityPin));
-  String lengthValue = String(analogRead(lengthPin));
-  String segmentValue = String(analogRead(segmentPin));
-  String gainValue = String(analogRead(gainPin));
+  String complexityValue = String(analogRead(complexityAnalogPin));
+  String lengthValue = String(analogRead(lengthAnalogPin));
+  String segmentValue = String(analogRead(segmentAnalogPin));
+  String gainValue = String(analogRead(gainAnalogPin));
 
   writeMessage(complexityValue);
   writeMessage(lengthValue);
