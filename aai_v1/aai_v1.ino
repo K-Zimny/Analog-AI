@@ -1,20 +1,21 @@
-#include <Keyboard.h>
+// #include <Keyboard.h>
+
+#define sendKey = 7;
 
 void setup() {
   Serial.begin(9600);
-  Keyboard.begin();
+  pinMode(7, INPUT_PULLUP);
   delay(1000);
 }
 
-void loop() {
-  complexity();
-  delay(100);
+void writeMessage(String message){
+  Serial.println(message);
 }
 
-float complexity(){
-  float sensorValue = analogRead(A0);
-  Serial.println(sensorValue);
-  Keyboard.print("Complexity: ");
-  Keyboard.println(sensorValue);
-  delay(1000);  // delay in between reads for stability
+void loop() {
+  if(digitalRead(7) == LOW){
+    String sensorValue = String(analogRead(A0));
+    writeMessage(sensorValue);
+  }
+  delay(100);
 }
