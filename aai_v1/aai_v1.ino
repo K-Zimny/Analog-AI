@@ -1,4 +1,4 @@
-// #include <Keyboard.h>
+#include <Keyboard.h>
 
 // Base
 #define powerPin 2
@@ -51,7 +51,10 @@ void setup() {
 }
 
 void writeMessage(String message) {
-  Serial.println(message);
+  // Serial.println(message);
+  Keyboard.begin();
+  Keyboard.print(message);
+  Keyboard.end();
 }
 
 void writeSysPrompt() {
@@ -153,16 +156,24 @@ void readWriteAnalogInputs() {
   String segmentValue = String(analogRead(segmentAnalogPin));
   String gainValue = String(analogRead(gainAnalogPin));
 
-  writeMessage(complexityValue);
-  writeMessage(lengthValue);
-  writeMessage(segmentValue);
-  writeMessage(gainValue);
+  writeMessage("Complexity: " + complexityValue + ". ");
+  writeMessage("Length: " + lengthValue  + ". ");
+  // writeMessage("Segment: " + segmentValue + ". ");
+  writeMessage("Gain: " + gainValue + ". ");
+  
+  Keyboard.begin();
+  Keyboard.println("");
+  Keyboard.end();
 }
 
 void loop() {
-  if (digitalRead(sendPin) == LOW) {
-    String sensorValue = String(analogRead(A0));
-    writeMessage(sensorValue);
+  if(digitalRead(powerPin) == LOW) {
+    writeSysPrompt();
+      delay(5000);
   }
-  delay(100);
+  if(digitalRead(sendPin) == LOW){
+    readWriteAnalogInputs();
+      delay(5000);
+  }
+  delay(10);
 }
