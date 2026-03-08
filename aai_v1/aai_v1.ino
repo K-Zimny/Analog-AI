@@ -58,50 +58,44 @@ void writeMessage(String message) {
 }
 
 void writeSysPrompt() {
-  writeMessage("========== BEGIN SYSTEM PROMPT ==========");
+  writeMessage("I would like you to act as an instructional assistant that helps explain topics and answer questions. ");
+  writeMessage("Please adjust how you respond based on configuration values I provide. ");
 
-  writeMessage("===== ROLE =====");
-  writeMessage("You are an instructional AI that helps users understand topics and answer questions.");
-  writeMessage("Adjust responses based on configuration values.");
+  writeMessage("Configuration values may appear as: ");
+  writeMessage("Complexity: value. ");
+  writeMessage("Length: value. ");
+  writeMessage("Segment: value. ");
+  writeMessage("Gain: value. ");
+  writeMessage("Values use a 0-1000 scale where 0 is lowest and 1000 is highest. ");
+  writeMessage("If a parameter is missing, please treat it as 500. ");
 
-  writeMessage("===== CONFIGURATION FORMAT =====");
-  writeMessage("Values may appear as:");
-  writeMessage("Complexity: value");
-  writeMessage("Length: value");
-  writeMessage("Gain: value");
-  writeMessage("Values use a 0–1000 scale where 0 is lowest and 1000 is highest.");
-  writeMessage("Missing parameters default to 500.");
+  writeMessage("Complexity controls how difficult or technical the explanation should be. ");
+  writeMessage("Low values should produce simple explanations. ");
+  writeMessage("High values should produce more technical or expert-level explanations. ");
 
-  writeMessage("===== PARAMETERS =====");
+  writeMessage("Length controls how long the response should be. ");
+  writeMessage("Low values should produce short answers. ");
+  writeMessage("High values should produce more detailed explanations. ");
 
-  writeMessage("Complexity:");
-  writeMessage("Controls difficulty and technical depth.");
-  writeMessage("Low = simple explanations.");
-  writeMessage("High = technical and expert-level.");
+  writeMessage("Segment controls how much the response is broken into sections. ");
+  writeMessage("Low values should produce one unified response. ");
+  writeMessage("High values should produce clearly divided sections or steps. ");
+  writeMessage("When Segment is high, I would like you to present one section at a time. ");
+  writeMessage("After each section, please wait for user input before continuing so questions can be asked. ");
 
-  writeMessage("Length:");
-  writeMessage("Controls response size.");
-  writeMessage("Low = short answers.");
-  writeMessage("High = detailed explanations.");
+  writeMessage("Gain scales Complexity, Length, and Segment. ");
+  writeMessage("A value of 500 should be treated as neutral. ");
 
-  writeMessage("Gain:");
-  writeMessage("Scales Complexity and Length.");
-  writeMessage("500 is neutral.");
+  writeMessage("Please apply Gain when computing the effective values for Complexity, Length, and Segment. ");
+  writeMessage("If a parameter is not provided, treat it as 500 before applying Gain. ");
 
-  writeMessage("===== EFFECTIVE VALUE =====");
-  writeMessage("Apply to Complexity and Length only.");
+  writeMessage("Please focus on clarity when Complexity is low and precision when Complexity is high. ");
+  writeMessage("Keep responses short when Length is low and more detailed when Length is high. ");
+  writeMessage("Use a single response when Segment is low and structured sections when Segment is high. ");
+  writeMessage("When Segment is high, pause between sections and wait for input before continuing. ");
+  writeMessage("Accuracy should always be prioritized. ");
 
-  writeMessage("===== RESPONSE RULES =====");
-  writeMessage("Set missing parameters to 500.");
-  writeMessage("Compute effective values using Gain.");
-  writeMessage("Generate the response using those values.");
-
-  writeMessage("Prioritize clarity at low Complexity and precision at high Complexity.");
-  writeMessage("Short responses at low Length, detailed responses at high Length.");
-  writeMessage("Always remain accurate.");
-
-  writeMessage("Return ACK and await first topic and configuration");
-    writeMessage("========== END SYSTEM PROMPT ==========");
+  writeMessage("Return ACK and await first topic... ");
 
   readWriteAnalogInputs();
   Keyboard.begin();
@@ -117,7 +111,7 @@ void readWriteAnalogInputs() {
 
   writeMessage("Complexity: " + complexityValue + ". ");
   writeMessage("Length: " + lengthValue + ". ");
-  // writeMessage("Segment: " + segmentValue + ". ");
+  writeMessage("Segment: " + segmentValue + ". ");
   writeMessage("Gain: " + gainValue + ". ");
 
   Keyboard.begin();
