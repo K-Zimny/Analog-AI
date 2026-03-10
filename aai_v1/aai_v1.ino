@@ -1,51 +1,34 @@
 #include <Keyboard.h>
 
 // Base
-#define powerPin 2
-#define statusPin 3
+#define startPin 2
+#define startLEDPin 3
 
-// Messages
-#define sendPin 4
+#define endPin 4
+#define endLEDPin 5
+
+#define sendPin 6
+#define sendLEDPin 7
 
 // Analog and Status
 #define complexityAnalogPin A0
-#define complexityTogglePin 5
-#define complexityLEDPin 6
-
 #define lengthAnalogPin A1
-#define lengthTogglePin 7
-#define lengthLEDPin 8
+#define gainAnalogPin A2
 
-#define segmentAnalogPin A2
-#define segmentTogglePin 9
-#define segmentLEDPin 10
-
-#define gainAnalogPin A3
-#define gainTogglePin 11
-#define gainLEDPin 12
 
 void setup() {
   Serial.begin(9600);
 
   // Base
-  pinMode(powerPin, INPUT_PULLUP);
-  pinMode(statusPin, OUTPUT);
+  pinMode(startPin, INPUT_PULLUP);
+  pinMode(startLEDPin, OUTPUT);
+  digitlWrite(startLEDPin, HIGH);
 
-  // Messages
+  pinMode(endPin, INPUT_PULLUP);
+  pinMode(endLEDPin, OUTPUT);
+
   pinMode(sendPin, INPUT_PULLUP);
-
-  // Analog and Status
-  pinMode(complexityTogglePin, INPUT_PULLUP);
-  pinMode(complexityLEDPin, OUTPUT);
-
-  pinMode(lengthTogglePin, INPUT_PULLUP);
-  pinMode(lengthLEDPin, OUTPUT);
-
-  pinMode(segmentTogglePin, INPUT_PULLUP);
-  pinMode(segmentLEDPin, OUTPUT);
-
-  pinMode(gainTogglePin, INPUT_PULLUP);
-  pinMode(gainLEDPin, OUTPUT);
+  pinMode(sendLEDPin, OUTPUT);
 
   delay(1000);
 }
@@ -57,7 +40,7 @@ void writeMessage(String message) {
   Keyboard.end();
 }
 
-void writeSysPrompt() {
+void writeStartPrompt() {
   writeMessage("I would like you to act as an instructional assistant that helps explain topics and answer questions. ");
   writeMessage("Please adjust how you respond based on configuration values I provide. ");
 
@@ -103,6 +86,14 @@ void writeSysPrompt() {
   Keyboard.end();
 }
 
+void writeEndPrompt() {
+  writeMessage("Please no longer adjust how you respond based on configuration values I provide. ");
+
+  Keyboard.begin();
+  Keyboard.println("");
+  Keyboard.end();
+}
+
 void readWriteAnalogInputs() {
   String complexityValue = String(analogRead(complexityAnalogPin));
   String lengthValue = String(analogRead(lengthAnalogPin));
@@ -120,13 +111,26 @@ void readWriteAnalogInputs() {
 }
 
 void loop() {
-  if (digitalRead(powerPin) == LOW) {
-    writeSysPrompt();
+  if (digitalRead(startPin) == LOW) {
+    digitalWrite(startLEDPIN, LOW);
+    writeStartPrompt();
     delay(5000);
+    digitalWrite(startLEDPin, HIGH);
   }
+
+  if (digitalRead(endPin) == LOW) {
+    digitalWrite(endLEDPIN, HIGH);
+    writeEndPrompt();
+    delay(5000);
+    digitalWrite(endLEDPin, LOW);
+  }
+
   if (digitalRead(sendPin) == LOW) {
+    digitalWrite(sendLEDPin, HIGH);
     readWriteAnalogInputs();
     delay(5000);
+    digitalWrite("sendLEDPin, LOW")
   }
+
   delay(10);
 }
