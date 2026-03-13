@@ -1,19 +1,21 @@
 #include <Keyboard.h>
 
 // Base
-#define startPin 2
-#define startLEDPin 3
+#define delayTime 1000
 
-#define endPin 4
-#define endLEDPin 5
+#define startPin 3
+#define startLEDPin 2
 
-#define sendPin 6
-#define sendLEDPin 7
+#define endPin 5
+#define endLEDPin 4
+
+#define sendPin 7
+#define sendLEDPin 6
 
 // Analog and Status
-#define complexityAnalogPin A0
-#define lengthAnalogPin A1
-#define gainAnalogPin A2
+#define complexityAnalogPin A5
+#define lengthAnalogPin A3
+#define gainAnalogPin A1
 
 
 void setup() {
@@ -22,7 +24,6 @@ void setup() {
   // Base
   pinMode(startPin, INPUT_PULLUP);
   pinMode(startLEDPin, OUTPUT);
-  digitlWrite(startLEDPin, HIGH);
 
   pinMode(endPin, INPUT_PULLUP);
   pinMode(endLEDPin, OUTPUT);
@@ -47,7 +48,6 @@ void writeStartPrompt() {
   writeMessage("Configuration values may appear as: ");
   writeMessage("Complexity: value. ");
   writeMessage("Length: value. ");
-  writeMessage("Segment: value. ");
   writeMessage("Gain: value. ");
   writeMessage("Values use a 0-1000 scale where 0 is lowest and 1000 is highest. ");
   writeMessage("If a parameter is missing, please treat it as 500. ");
@@ -60,22 +60,14 @@ void writeStartPrompt() {
   writeMessage("Low values should produce short answers. ");
   writeMessage("High values should produce more detailed explanations. ");
 
-  writeMessage("Segment controls how much the response is broken into sections. ");
-  writeMessage("Low values should produce one unified response. ");
-  writeMessage("High values should produce clearly divided sections or steps. ");
-  writeMessage("When Segment is high, I would like you to present one section at a time. ");
-  writeMessage("After each section, please wait for user input before continuing so questions can be asked. ");
-
-  writeMessage("Gain scales Complexity, Length, and Segment. ");
+  writeMessage("Gain scales Complexity and Length. ");
   writeMessage("A value of 500 should be treated as neutral. ");
 
-  writeMessage("Please apply Gain when computing the effective values for Complexity, Length, and Segment. ");
+  writeMessage("Please apply Gain when computing the effective values for Complexity and Length. ");
   writeMessage("If a parameter is not provided, treat it as 500 before applying Gain. ");
 
   writeMessage("Please focus on clarity when Complexity is low and precision when Complexity is high. ");
   writeMessage("Keep responses short when Length is low and more detailed when Length is high. ");
-  writeMessage("Use a single response when Segment is low and structured sections when Segment is high. ");
-  writeMessage("When Segment is high, pause between sections and wait for input before continuing. ");
   writeMessage("Accuracy should always be prioritized. ");
 
   writeMessage("Return ACK and await first topic... ");
@@ -97,12 +89,10 @@ void writeEndPrompt() {
 void readWriteAnalogInputs() {
   String complexityValue = String(analogRead(complexityAnalogPin));
   String lengthValue = String(analogRead(lengthAnalogPin));
-  String segmentValue = String(analogRead(segmentAnalogPin));
   String gainValue = String(analogRead(gainAnalogPin));
 
   writeMessage("Complexity: " + complexityValue + ". ");
   writeMessage("Length: " + lengthValue + ". ");
-  writeMessage("Segment: " + segmentValue + ". ");
   writeMessage("Gain: " + gainValue + ". ");
 
   Keyboard.begin();
@@ -112,24 +102,24 @@ void readWriteAnalogInputs() {
 
 void loop() {
   if (digitalRead(startPin) == LOW) {
-    digitalWrite(startLEDPIN, LOW);
-    writeStartPrompt();
-    delay(5000);
     digitalWrite(startLEDPin, HIGH);
+    writeStartPrompt();
+    delay(delayTime);
   }
 
   if (digitalRead(endPin) == LOW) {
-    digitalWrite(endLEDPIN, HIGH);
+    digitalWrite(startLEDPin, LOW);
+    digitalWrite(endLEDPin, HIGH);
     writeEndPrompt();
-    delay(5000);
+    delay(delayTime);
     digitalWrite(endLEDPin, LOW);
   }
 
   if (digitalRead(sendPin) == LOW) {
     digitalWrite(sendLEDPin, HIGH);
     readWriteAnalogInputs();
-    delay(5000);
-    digitalWrite("sendLEDPin, LOW")
+    delay(delayTime);
+    digitalWrite(sendLEDPin, LOW);
   }
 
   delay(10);
